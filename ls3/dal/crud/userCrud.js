@@ -1,5 +1,14 @@
 import User from '../models/userModel.js';
 
+export const loginUser = async (userName, userPassword) => {
+    try {
+        const user = await User.findOne({ username: userName, password: userPassword });
+        return user;
+    } catch (error) {
+        throw error;
+    }
+}
+
 export const createUser = async (userData) => {
     try {
         const user = new User(userData);

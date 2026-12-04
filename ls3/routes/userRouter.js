@@ -2,6 +2,7 @@ import express from "express";
 import { getAllUsers, getUserById, createUser, updateUser, deleteUser } from "../dal/crud/userCrud.js";
 const userRouter = express.Router();
 
+
 userRouter.get("/", async (req, res) => {
     try {
         const users = await getAllUsers();
