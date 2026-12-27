@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>הגלריה | תמונות לקיר</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/frames.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/viewer.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#top"><span class="brand__mark"></span>הגלריה</a>
+    <nav class="topbar__nav">
+      <a href="#collection">הקולקציה</a>
+      <button class="btn btn--gold" type="button" data-action="open-upload">הוספת תמונה</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero__text">
+        <p class="eyebrow">אוסף תמונות לבית</p>
+        <h1>קיר שמספר<br><em>יופי שקט</em></h1>
+        <p class="hero__lead">בחרו תמונה, התאימו לה מסגרת, וראו אותה על הקיר לפני ההחלטה.</p>
+        <a class="btn btn--gold btn--large" href="#collection">לצפייה בקולקציה</a>
+      </div>
+      <div class="hero__art" id="heroArt" aria-hidden="true"></div>
+    </section>
+
+    <section class="collection" id="collection">
+      <header class="section-head reveal">
+        <p class="eyebrow">הקולקציה</p>
+        <h2>התמונות שלנו</h2>
+      </header>
+
+      <div class="toolbar reveal">
+        <input class="field__input toolbar__search" id="search" type="search" placeholder="חיפוש לפי שם או תיאור" aria-label="חיפוש">
+        <select class="field__input" id="sort" aria-label="מיון">
+          <option value="newest">החדשות ביותר</option>
+          <option value="priceAsc">מחיר: מהנמוך לגבוה</option>
+          <option value="priceDesc">מחיר: מהגבוה לנמוך</option>
+        </select>
+        <span class="toolbar__count" id="count" aria-live="polite"></span>
+      </div>
+
+      <div class="gallery" id="gallery" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="footer">הגלריה · תמונות במסגרת, בהקפדה על כל פרט</footer>
+
+  <dialog class="viewer" id="viewer" aria-labelledby="viewerTitle">
+    <button class="icon-btn viewer__close" type="button" data-close aria-label="סגירה">✕</button>
+    <div class="viewer__stage" id="stage"></div>
+    <aside class="viewer__panel">
+      <h3 id="viewerTitle"></h3>
+      <p class="price" id="viewerPrice"></p>
+      <p class="viewer__desc" id="viewerDesc"></p>
+
+      <fieldset class="options">
+        <legend>תצוגה</legend>
+        <label><input type="radio" name="mode" value="wall" checked><span>על הקיר</span></label>
+        <label><input type="radio" name="mode" value="frame"><span>במסגרת</span></label>
+        <label><input type="radio" name="mode" value="plain"><span>תמונה בלבד</span></label>
+      </fieldset>
+      <fieldset class="options options--swatches" data-for="framed">
+        <legend>מסגרת</legend>
+        <label><input type="radio" name="frame" value="gold" checked><span><i class="swatch swatch--gold"></i>זהב</span></label>
+        <label><input type="radio" name="frame" value="black"><span><i class="swatch swatch--black"></i>שחור</span></label>
+        <label><input type="radio" name="frame" value="oak"><span><i class="swatch swatch--oak"></i>אלון</span></label>
+        <label><input type="radio" name="frame" value="white"><span><i class="swatch swatch--white"></i>לבן</span></label>
+      </fieldset>
+      <fieldset class="options options--swatches" data-for="wall">
+        <legend>צבע הקיר</legend>
+        <label><input type="radio" name="wall" value="sand" checked><span><i class="swatch swatch--sand"></i>חול</span></label>
+        <label><input type="radio" name="wall" value="olive"><span><i class="swatch swatch--olive"></i>זית</span></label>
+        <label><input type="radio" name="wall" value="navy"><span><i class="swatch swatch--navy"></i>כחול</span></label>
+        <label><input type="radio" name="wall" value="stone"><span><i class="swatch swatch--stone"></i>אבן</span></label>
+      </fieldset>
+      <label class="range" data-for="wall">גודל על הקיר
+        <input type="range" id="size" min="24" max="52" value="44">
+      </label>
+
+      <button class="btn btn--quiet" type="button" id="deactivate">הסרה מהקולקציה</button>
+    </aside>
+  </dialog>
+
+  <dialog class="sheet" id="upload" aria-labelledby="uploadTitle">
+    <form id="uploadForm" novalidate>
+      <button class="icon-btn sheet__close" type="button" data-close aria-label="סגירה">✕</button>
+      <h3 id="uploadTitle">הוספת תמונה</h3>
+
+      <label class="dropzone" id="dropzone">
+        <input type="file" name="image" accept="image/*" class="visually-hidden">
+        <img id="preview" alt="תצוגה מקדימה" hidden>
+        <span id="dropText">גררו לכאן תמונה או לחצו לבחירה<small>עד 3MB</small></span>
+      </label>
+
+      <label class="field">שם<input class="field__input" name="name" autocomplete="off"></label>
+      <label class="field">מחיר (₪)<input class="field__input" name="price" type="number" min="10" step="1"></label>
+      <label class="field">תיאור (לא חובה)<textarea class="field__input" name="description" rows="3"></textarea></label>
+
+      <p class="form-error" id="formError" role="alert"></p>
+      <button class="btn btn--gold btn--large" type="submit">שמירה</button>
+    </form>
+  </dialog>
+
+  <div class="toasts" id="toasts" role="status" popover="manual"></div>
+</body>
+</html>
